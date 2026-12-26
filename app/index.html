@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function() {
+        try {
+          var origDefineProperty = Object.defineProperty;
+          Object.defineProperty = function(obj, prop, descriptor) {
+            if (
+              (obj === window ||
+               obj === globalThis ||
+               (typeof Window !== 'undefined' && (obj instanceof Window || obj === Window.prototype))) &&
+              prop === 'fetch' &&
+              descriptor
+            ) {
+              var customFetch = null;
+              var origGetter = descriptor.get;
+              return origDefineProperty.call(Object, obj, prop, {
+                configurable: true,
+                enumerable: true,
+                get: function() {
+                  return customFetch || (origGetter ? origGetter() : descriptor.value);
+                },
+                set: function(val) {
+                  customFetch = val;
+                  if (descriptor.set) {
+                    try { descriptor.set(val); } catch(e) {}
+                  }
+                }
+              });
+            }
+            return origDefineProperty.call(Object, obj, prop, descriptor);
+          };
+
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.get && !desc.set) {
+            var curr = desc.get();
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: function() { return curr; },
+              set: function(fn) { curr = fn; }
+            });
+          }
+        } catch(e) {}
+
+        window.addEventListener('error', function(e) {
+          if (e && e.message && e.message.includes('fetch') && e.message.includes('getter')) {
+            e.preventDefault();
+            return true;
+          }
+        });
+      })();
+    </script>
+    <title>Mesa de Ayuda TI - Help Desk & Salidas Técnicas</title>
+    <meta name="description" content="Sistema integral de Mesa de Ayuda de TI, gestión de tickets, detección de salidas técnicas con IA, analítica operativa y base de conocimiento." />
+    <meta property="og:title" content="Mesa de Ayuda TI - Help Desk & Salidas Técnicas" />
+    <meta property="og:description" content="Sistema integral de Mesa de Ayuda de TI, gestión de tickets, detección de salidas técnicas con IA, analítica operativa y base de conocimiento." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white font-sans">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

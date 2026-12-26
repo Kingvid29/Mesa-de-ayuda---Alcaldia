@@ -1,0 +1,2027 @@
+@import "tailwindcss";
+
+/* Readable shared sizing; semantic colors remain in the light/dark theme below. */
+.helpdesk-app { font-size: 1rem; line-height: 1.5; }
+.helpdesk-app .text-xs,
+.helpdesk-app .text-\[10px\],
+.helpdesk-app .text-\[11px\] { font-size: .875rem; }
+.helpdesk-app .text-\[9px\] { font-size: .75rem; }
+.helpdesk-app :focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+.helpdesk-app button { touch-action: manipulation; }
+.helpdesk-app [role="dialog"] { min-height: 0; }
+.helpdesk-app [role="dialog"] input,
+.helpdesk-app [role="dialog"] select,
+.helpdesk-app [role="dialog"] textarea { font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .helpdesk-app *, .helpdesk-app *::before, .helpdesk-app *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+}
+/* Reports must not be clipped by the fixed-height application shell. */
+@media print {
+  .mesa-sidebar, .helpdesk-main > header, .helpdesk-app > .fixed { display: none !important; }
+  .helpdesk-app, .helpdesk-main, .helpdesk-main > main { height: auto !important; width: auto !important; overflow: visible !important; margin: 0 !important; background: white !important; color: #111827 !important; }
+  .helpdesk-main button { display: none !important; }
+  .helpdesk-main .hd-panel { break-inside: avoid; box-shadow: none !important; }
+  .helpdesk-main :is(h1,h2,h3,p,span,b,strong,td,th,label) { color: #111827 !important; }
+}
+
+/* Menú lateral institucional, reproducido desde la mesa de ayuda de referencia. */
+.helpdesk-app {
+  min-height: 100vh;
+  background: #061525;
+  transition: background-color .24s ease, color .24s ease;
+}
+
+.helpdesk-main {
+  min-width: 0;
+  margin-left: 280px;
+  transition: margin-left .2s ease, background-color .24s ease;
+}
+
+.mesa-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 45;
+  display: block;
+  width: 280px;
+  box-sizing: border-box;
+  padding: 16px 18px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: #a8b8c9;
+  background: #081b2e;
+  border-right: 1px solid #173550;
+  box-shadow: none;
+  transition: width .2s ease, transform .2s ease, background-color .24s ease, border-color .24s ease;
+  scrollbar-width: none;
+}
+
+.mesa-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.mesa-sidebar *,
+.mesa-sidebar *::before,
+.mesa-sidebar *::after {
+  box-sizing: border-box;
+}
+
+.mesa-sidebar.is-collapsed {
+  width: 76px;
+  overflow: visible;
+}
+
+.mesa-sidebar.is-collapsed + .helpdesk-main {
+  margin-left: 76px;
+}
+
+.mesa-sidebar-top {
+  min-height: 0;
+  overflow: visible;
+}
+
+.mesa-sidebar button {
+  font: inherit;
+}
+
+.mesa-sidebar-toggle {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin: 0 0 16px;
+  place-items: center;
+  color: #a9c1d7;
+  background: #0e2942;
+  border: 1px solid #244761;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.mesa-sidebar-toggle:hover {
+  color: #fff;
+  background: #123654;
+  border-color: #2c5a78;
+}
+
+.mesa-sidebar-toggle:active {
+  transform: scale(.96);
+}
+
+.mesa-sidebar-toggle svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.9;
+}
+
+.mesa-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px 20px;
+  overflow: hidden;
+  border-bottom: 1px solid #1d3a54;
+}
+
+.mesa-sidebar-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  overflow: hidden;
+  background: #eef4ff;
+  border-radius: 12px;
+}
+
+.mesa-sidebar-logo img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 48px;
+  transform: translateX(-1px);
+}
+
+.mesa-sidebar-brand-copy {
+  min-width: 0;
+  white-space: nowrap;
+  transition: opacity .18s ease, transform .24s ease;
+}
+
+.mesa-sidebar-brand-copy b {
+  display: block;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: -.2px;
+}
+
+.mesa-sidebar-brand-copy small {
+  display: block;
+  margin-top: 2px;
+  color: #42bfe8;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.mesa-sidebar-search {
+  position: relative;
+  min-height: 46px;
+  margin: 17px 0 12px;
+}
+
+.mesa-sidebar-search-shell {
+  position: relative;
+  z-index: 70;
+  display: flex;
+  width: 100%;
+  height: 46px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: #8fa1b4;
+  background: #0e2942;
+  border: 1px solid #244761;
+  border-radius: 10px;
+  transition: width .32s cubic-bezier(.22, 1, .36, 1), background .2s ease, border-color .2s ease, box-shadow .25s ease;
+}
+
+.mesa-sidebar-search-shell:focus-within {
+  background: #12304b;
+  border-color: #3c7197;
+  box-shadow: 0 0 0 3px rgba(7, 152, 207, .16);
+}
+
+.mesa-sidebar-search-icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  color: #52c7ec;
+  stroke-width: 1.9;
+}
+
+.mesa-sidebar-search input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  color: #edf4ff;
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.mesa-sidebar-search input::placeholder {
+  color: #758ca2;
+}
+
+.mesa-sidebar-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.mesa-sidebar-search-clear {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  padding: 0;
+  place-items: center;
+  color: #91a4b7;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mesa-sidebar-search-clear:hover {
+  color: #fff;
+  background: #1d4461;
+}
+
+.mesa-sidebar-search-clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mesa-sidebar-search-empty {
+  margin-top: 5px;
+  padding: 10px 11px;
+  color: #96a6b7;
+  font-size: 12px;
+  line-height: 1.35;
+  background: #0b2238;
+  border: 1px solid #23425d;
+  border-radius: 8px;
+}
+
+.mesa-side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow: visible;
+}
+
+.mesa-nav-button {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  overflow: hidden;
+  color: #a8b8c9;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: width .38s cubic-bezier(.22, 1, .36, 1), color .2s ease, background .2s ease, box-shadow .28s ease, transform .18s ease;
+}
+
+.mesa-nav-button:hover,
+.mesa-nav-button:focus-visible {
+  color: #eaf7ff;
+  background: #102c47;
+  outline: none;
+}
+
+.mesa-nav-button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(23, 180, 231, .18);
+}
+
+.mesa-nav-button:active {
+  transform: scale(.985);
+}
+
+.mesa-nav-icon {
+  display: grid;
+  width: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+}
+
+.mesa-nav-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+
+.mesa-nav-label {
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.mesa-nav-quick {
+  margin-bottom: 2px;
+  color: #fff;
+  font-weight: 850;
+  background: linear-gradient(135deg, #0798cf, #0874a6);
+  box-shadow: 0 9px 22px rgba(0, 151, 207, .18);
+}
+
+.mesa-nav-quick:hover,
+.mesa-nav-quick:focus-visible {
+  color: #fff;
+  background: linear-gradient(135deg, #13a9df, #0a83b8);
+  box-shadow: 0 11px 25px rgba(0, 151, 207, .26);
+}
+
+.mesa-nav-primary {
+  color: #eaf6ff;
+  font-weight: 850;
+  background: #102a44;
+}
+
+.mesa-nav-button.is-active {
+  color: #52cef5;
+  background: #0d3554;
+  box-shadow: inset 3px 0 0 #17b4e7;
+}
+
+.mesa-nav-accordion {
+  position: relative;
+  min-width: 0;
+}
+
+.mesa-nav-group-toggle {
+  color: #d1dce7;
+  font-weight: 800;
+}
+
+.mesa-nav-accordion.is-open > .mesa-nav-group-toggle,
+.mesa-nav-group-toggle:hover,
+.mesa-nav-group-toggle:focus-visible {
+  color: #fff;
+  background: #102c47;
+}
+
+.mesa-nav-caret {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  flex: 0 0 18px;
+  color: #7f9bb3;
+  transition: color .18s ease, transform .24s ease;
+}
+
+.mesa-nav-accordion.is-open > .mesa-nav-group-toggle .mesa-nav-caret {
+  color: #52c8ef;
+  transform: rotate(90deg);
+}
+
+.mesa-nav-group-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition: grid-template-rows .28s cubic-bezier(.22, 1, .36, 1), opacity .18s ease;
+}
+
+.mesa-nav-group-inner {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 0 0 4px;
+  overflow: hidden;
+  transition: padding .24s ease;
+}
+
+.mesa-nav-accordion.is-open > .mesa-nav-group-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mesa-nav-accordion.is-open > .mesa-nav-group-panel > .mesa-nav-group-inner {
+  padding-top: 4px;
+  padding-bottom: 3px;
+}
+
+.mesa-nav-child {
+  min-height: 44px;
+  padding-left: 46px;
+  color: #96abc0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.mesa-nav-child::before {
+  position: absolute;
+  top: 50%;
+  left: 28px;
+  width: 7px;
+  height: 1px;
+  content: '';
+  background: #465970;
+}
+
+.mesa-nav-child:hover,
+.mesa-nav-child:focus-visible {
+  color: #eaf7ff;
+  background: #102c47;
+}
+
+.mesa-nav-count {
+  min-width: 20px;
+  padding: 2px 6px;
+  color: #8ddfff;
+  font-size: 10px;
+  font-weight: 900;
+  text-align: center;
+  background: rgba(7, 152, 207, .14);
+  border: 1px solid rgba(82, 206, 245, .18);
+  border-radius: 999px;
+}
+
+.mesa-nav-flyout-title {
+  display: none;
+}
+
+.mesa-sidebar-bottom {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #1d3a54;
+}
+
+.mesa-side-user,
+.mesa-side-secondary {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  color: #abc0d2;
+  text-align: left;
+  background: #0b2238;
+  border: 1px solid #23425d;
+  cursor: pointer;
+  transition: width .38s cubic-bezier(.22, 1, .36, 1), color .2s ease, background .2s ease, box-shadow .25s ease;
+}
+
+.mesa-side-user {
+  min-height: 60px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #0e2942;
+  border-color: #244761;
+  border-radius: 11px;
+}
+
+.mesa-side-avatar {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  color: #06233a;
+  font-size: 12px;
+  font-weight: 900;
+  background: #53cafa;
+  border-radius: 9px;
+}
+
+.mesa-side-user-copy {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.mesa-side-user-copy b {
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+.mesa-side-user-copy small {
+  display: block;
+  margin-top: 1px;
+  overflow: hidden;
+  color: #86a0b7;
+  font-size: 10px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+
+.mesa-side-secondary {
+  min-height: 44px;
+  padding: 9px 11px;
+  margin-top: 6px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+
+.mesa-side-secondary:hover,
+.mesa-side-secondary:focus-visible,
+.mesa-side-user:hover,
+.mesa-side-user:focus-visible {
+  z-index: 80;
+  color: #fff;
+  background: #12304b;
+  outline: none;
+}
+
+.mesa-side-secondary svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+}
+
+.mesa-side-logout:hover,
+.mesa-side-logout:focus-visible {
+  color: #ffb4b4;
+  background: rgba(190, 42, 52, .15);
+  border-color: rgba(255, 113, 122, .24);
+}
+
+.mesa-mobile-menu-trigger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  color: #b7cce0;
+  background: #0d2942;
+  border: 1px solid #244761;
+  border-radius: 10px;
+}
+
+.mesa-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  display: none;
+  padding: 0;
+  background: rgba(2, 10, 20, .68);
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(3px);
+  transition: opacity .2s ease;
+}
+
+@media (min-width: 851px) {
+  .mesa-sidebar {
+    animation: mesaSidebarEnter .28s .18s cubic-bezier(.22, .61, .36, 1) both;
+  }
+
+  .mesa-sidebar.is-collapsed {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-brand {
+    justify-content: center;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-brand-copy {
+    display: none;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-logo {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-logo img {
+    height: 44px;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search {
+    width: 48px;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search-shell {
+    width: 48px;
+    padding-right: 14px;
+    padding-left: 14px;
+    overflow: hidden;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search input {
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: width .32s cubic-bezier(.22, 1, .36, 1), opacity .18s ease;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search-clear {
+    display: none;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search-shell:hover,
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search-shell:focus-within {
+    width: 240px;
+    overflow: visible;
+    background: #12304b;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .32);
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search-shell:hover input,
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search-shell:focus-within input {
+    width: 170px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search-shell:hover .mesa-sidebar-search-clear,
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search-shell:focus-within .mesa-sidebar-search-clear {
+    display: grid;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-search-empty {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    z-index: 75;
+    width: 240px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .3);
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-side-nav {
+    align-items: flex-start;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-quick,
+  .mesa-sidebar.is-collapsed .mesa-nav-primary {
+    width: 48px;
+    padding-right: 14px;
+    padding-left: 14px;
+    justify-content: flex-start;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-quick .mesa-nav-label,
+  .mesa-sidebar.is-collapsed .mesa-nav-primary .mesa-nav-label {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-8px);
+    transition: opacity .18s ease, max-width .38s cubic-bezier(.22, 1, .36, 1), transform .3s ease;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-quick:hover,
+  .mesa-sidebar.is-collapsed .mesa-nav-quick:focus-visible,
+  .mesa-sidebar.is-collapsed .mesa-nav-primary:hover,
+  .mesa-sidebar.is-collapsed .mesa-nav-primary:focus-visible {
+    z-index: 80;
+    width: 240px;
+    overflow: visible;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .34), inset 3px 0 0 #17b4e7;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-quick:hover .mesa-nav-label,
+  .mesa-sidebar.is-collapsed .mesa-nav-quick:focus-visible .mesa-nav-label,
+  .mesa-sidebar.is-collapsed .mesa-nav-primary:hover .mesa-nav-label,
+  .mesa-sidebar.is-collapsed .mesa-nav-primary:focus-visible .mesa-nav-label {
+    max-width: 170px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-accordion {
+    width: 48px;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-group-toggle,
+  .mesa-sidebar.is-collapsed .mesa-nav-group-toggle:hover,
+  .mesa-sidebar.is-collapsed .mesa-nav-group-toggle:focus-visible {
+    width: 48px;
+    padding-right: 14px;
+    padding-left: 14px;
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-group-toggle .mesa-nav-label,
+  .mesa-sidebar.is-collapsed .mesa-nav-caret {
+    display: none;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-group-panel {
+    position: absolute;
+    top: -8px;
+    left: 58px;
+    z-index: 95;
+    display: block;
+    width: 248px;
+    padding: 0;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-8px) scale(.98);
+    transition: opacity .2s ease, transform .28s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .25s;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-accordion.is-open > .mesa-nav-group-panel {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+    transition-delay: 0s;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-group-inner {
+    gap: 3px;
+    padding: 8px;
+    overflow: visible;
+    background: #0e2942;
+    border: 1px solid #2a536f;
+    border-radius: 12px;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .38);
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-flyout-title {
+    display: block;
+    padding: 7px 11px 9px;
+    margin-bottom: 3px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 850;
+    border-bottom: 1px solid #2c5069;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-child,
+  .mesa-sidebar.is-collapsed .mesa-nav-child:hover,
+  .mesa-sidebar.is-collapsed .mesa-nav-child:focus-visible {
+    width: 100%;
+    padding-right: 11px;
+    padding-left: 38px;
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-child::before {
+    left: 20px;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-nav-child.is-active {
+    box-shadow: inset 3px 0 0 #17b4e7;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-bottom {
+    width: 48px;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-side-user,
+  .mesa-sidebar.is-collapsed .mesa-side-secondary {
+    width: 48px;
+    justify-content: flex-start;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-side-user {
+    min-height: 58px;
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-side-secondary {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-side-user-copy,
+  .mesa-sidebar.is-collapsed .mesa-side-secondary span {
+    display: block;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-8px);
+    transition: opacity .18s ease, max-width .38s cubic-bezier(.22, 1, .36, 1), transform .3s ease;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-side-user:hover,
+  .mesa-sidebar.is-collapsed .mesa-side-user:focus-visible,
+  .mesa-sidebar.is-collapsed .mesa-side-secondary:hover,
+  .mesa-sidebar.is-collapsed .mesa-side-secondary:focus-visible {
+    z-index: 80;
+    width: 240px;
+    overflow: visible;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .34);
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-side-user:hover .mesa-side-user-copy,
+  .mesa-sidebar.is-collapsed .mesa-side-user:focus-visible .mesa-side-user-copy,
+  .mesa-sidebar.is-collapsed .mesa-side-secondary:hover span,
+  .mesa-sidebar.is-collapsed .mesa-side-secondary:focus-visible span {
+    max-width: 170px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+}
+
+/* Variante clara activada desde el mismo control del menú de referencia. */
+body.helpdesk-light .mesa-sidebar {
+  color: #536477;
+  background: #fff;
+  border-color: #dce4ee;
+  box-shadow: 5px 0 24px rgba(19, 42, 67, .05);
+}
+
+body.helpdesk-light .mesa-sidebar-toggle,
+body.helpdesk-light .mesa-sidebar-search-shell {
+  color: #087fb5;
+  background: #f0f3ff;
+  border-color: #d8e2f0;
+}
+
+body.helpdesk-light .mesa-sidebar-brand,
+body.helpdesk-light .mesa-sidebar-bottom {
+  border-color: #e1e8f0;
+}
+
+body.helpdesk-light .mesa-sidebar-brand-copy b,
+body.helpdesk-light .mesa-side-user-copy b,
+body.helpdesk-light .mesa-nav-group-toggle {
+  color: #152a41;
+}
+
+body.helpdesk-light .mesa-sidebar-brand-copy small {
+  color: #1687b4;
+}
+
+body.helpdesk-light .mesa-sidebar-search input {
+  color: #203a55;
+}
+
+body.helpdesk-light .mesa-sidebar-search-shell:hover,
+body.helpdesk-light .mesa-sidebar-search-shell:focus-within {
+  background: #f2f4fb;
+}
+
+body.helpdesk-light .mesa-sidebar-search-empty {
+  color: #6d7f92;
+  background: #f7f9fc;
+  border-color: #dfe6ef;
+}
+
+body.helpdesk-light .mesa-nav-button {
+  color: #536477;
+}
+
+body.helpdesk-light .mesa-nav-button:hover,
+body.helpdesk-light .mesa-nav-button:focus-visible,
+body.helpdesk-light .mesa-nav-accordion.is-open > .mesa-nav-group-toggle {
+  color: #087dac;
+  background: #eff5fb;
+}
+
+body.helpdesk-light .mesa-nav-quick {
+  color: #fff;
+  background: linear-gradient(135deg, #087fb5, #075c91);
+  box-shadow: 0 8px 20px rgba(7, 127, 181, .22);
+}
+
+body.helpdesk-light .mesa-nav-primary {
+  color: #102b48;
+  background: #eef1ff;
+}
+
+body.helpdesk-light .mesa-nav-button.is-active {
+  color: #047eae;
+  background: #e7f5fb;
+  box-shadow: inset 3px 0 0 #0798cf;
+}
+
+body.helpdesk-light .mesa-nav-child::before {
+  background: #abc0d3;
+}
+
+body.helpdesk-light .mesa-side-user,
+body.helpdesk-light .mesa-side-secondary {
+  color: #52677c;
+  background: #f4f7fb;
+  border-color: #dce5ee;
+}
+
+body.helpdesk-light .mesa-side-secondary {
+  background: #fff;
+}
+
+body.helpdesk-light .mesa-side-user-copy small {
+  color: #718399;
+}
+
+body.helpdesk-light .mesa-side-user:hover,
+body.helpdesk-light .mesa-side-secondary:hover,
+body.helpdesk-light .mesa-side-user:focus-visible,
+body.helpdesk-light .mesa-side-secondary:focus-visible {
+  color: #0879aa;
+  background: #eef6fb;
+  box-shadow: 0 14px 30px rgba(19, 42, 67, .16);
+}
+
+body.helpdesk-light .mesa-sidebar.is-collapsed .mesa-nav-group-inner {
+  background: #fff;
+  border-color: #dce5ee;
+  box-shadow: 0 18px 38px rgba(20, 42, 68, .18);
+}
+
+body.helpdesk-light .mesa-sidebar.is-collapsed .mesa-nav-flyout-title {
+  color: #132a42;
+  border-color: #e1e8ef;
+}
+
+/* Capa de compatibilidad: convierte utilidades oscuras heredadas al tema claro. */
+body.helpdesk-light {
+  color-scheme: light;
+  background: #edf3f8;
+}
+
+body.helpdesk-light .helpdesk-app,
+body.helpdesk-light .helpdesk-main {
+  color: #26384c;
+  background: #edf3f8 !important;
+}
+
+body.helpdesk-light .helpdesk-main > header {
+  background: rgba(255, 255, 255, .94) !important;
+  border-color: #d8e2ec !important;
+  box-shadow: 0 5px 22px rgba(42, 65, 88, .07);
+}
+
+body.helpdesk-light .helpdesk-main > main {
+  background: linear-gradient(145deg, #f6f9fc 0%, #edf3f8 60%, #e9f1f7 100%) !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/30"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/40"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/50"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/60"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/70"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/80"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/90"] {
+  background-color: #f5f8fb !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/60"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/70"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/80"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/85"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/90"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/95"] {
+  background-color: #fff !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/20"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/30"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/40"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/50"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/60"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/70"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/80"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/90"] {
+  background-color: #edf2f7 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="bg-slate-700"] {
+  background-color: #dfe7ef !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="border-slate-900"] {
+  border-color: #e7edf3 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="border-slate-800"],
+body.helpdesk-light .helpdesk-app [class~="border-slate-800/60"],
+body.helpdesk-light .helpdesk-app [class~="border-slate-800/80"],
+body.helpdesk-light .helpdesk-app [class~="border-slate-800/90"] {
+  border-color: #d9e3ec !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="border-slate-700"],
+body.helpdesk-light .helpdesk-app [class~="border-slate-700/80"] {
+  border-color: #cbd8e4 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="border-slate-600"] {
+  border-color: #b7c7d6 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="divide-slate-800"] > :not(:last-child),
+body.helpdesk-light .helpdesk-app [class~="divide-slate-800/60"] > :not(:last-child) {
+  border-color: #dbe4ed !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="ring-slate-900"] {
+  --tw-ring-color: #fff !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-slate-100"],
+body.helpdesk-light .helpdesk-app [class~="text-white"] {
+  color: #14263a !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-slate-200"] {
+  color: #24384d !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-slate-300"] {
+  color: #385067 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-slate-400"] {
+  color: #5b6e81 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-slate-500"] {
+  color: #718296 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-slate-600"] {
+  color: #7e8d9e !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-slate-700"] {
+  color: #526477 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-blue-200"],
+body.helpdesk-light .helpdesk-app [class~="text-blue-200/70"],
+body.helpdesk-light .helpdesk-app [class~="text-blue-300"],
+body.helpdesk-light .helpdesk-app [class~="text-blue-400"] {
+  color: #1767ba !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-emerald-200"],
+body.helpdesk-light .helpdesk-app [class~="text-emerald-300"],
+body.helpdesk-light .helpdesk-app [class~="text-emerald-400"] {
+  color: #087b5c !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-amber-200"],
+body.helpdesk-light .helpdesk-app [class~="text-amber-200/70"],
+body.helpdesk-light .helpdesk-app [class~="text-amber-200/90"],
+body.helpdesk-light .helpdesk-app [class~="text-amber-300"],
+body.helpdesk-light .helpdesk-app [class~="text-amber-300/70"],
+body.helpdesk-light .helpdesk-app [class~="text-amber-400"] {
+  color: #a95508 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-indigo-100"],
+body.helpdesk-light .helpdesk-app [class~="text-indigo-200"],
+body.helpdesk-light .helpdesk-app [class~="text-indigo-300"],
+body.helpdesk-light .helpdesk-app [class~="text-indigo-400"] {
+  color: #4d46b8 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-purple-300"],
+body.helpdesk-light .helpdesk-app [class~="text-purple-400"] {
+  color: #7e3aae !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-rose-200"],
+body.helpdesk-light .helpdesk-app [class~="text-rose-200/90"],
+body.helpdesk-light .helpdesk-app [class~="text-rose-300"],
+body.helpdesk-light .helpdesk-app [class~="text-rose-300/70"],
+body.helpdesk-light .helpdesk-app [class~="text-rose-400"],
+body.helpdesk-light .helpdesk-app [class~="text-rose-400/80"] {
+  color: #bd3154 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-orange-400"] {
+  color: #bd5417 !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="text-sky-400"] {
+  color: #0877a9 !important;
+}
+
+body.helpdesk-light .helpdesk-app :is(
+  [class~="bg-blue-500"],
+  [class~="bg-blue-600"],
+  [class~="bg-indigo-500"],
+  [class~="bg-indigo-600"],
+  [class~="bg-emerald-500"],
+  [class~="bg-emerald-600"],
+  [class~="bg-rose-500"],
+  [class~="bg-rose-600"],
+  [class~="bg-amber-500"],
+  [class~="bg-amber-600"],
+  [class~="from-blue-600"],
+  [class~="from-indigo-600"]
+) {
+  color: #fff !important;
+}
+
+body.helpdesk-light .helpdesk-app :is(
+  [class~="bg-blue-500"],
+  [class~="bg-blue-600"],
+  [class~="bg-indigo-500"],
+  [class~="bg-indigo-600"],
+  [class~="bg-emerald-500"],
+  [class~="bg-emerald-600"],
+  [class~="bg-rose-500"],
+  [class~="bg-rose-600"],
+  [class~="bg-amber-500"],
+  [class~="bg-amber-600"],
+  [class~="from-blue-600"],
+  [class~="from-indigo-600"]
+) [class~="text-white"] {
+  color: #fff !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="from-slate-900"] {
+  background-image: linear-gradient(135deg, #fff, #f3f7fb) !important;
+}
+
+body.helpdesk-light .helpdesk-app :is([class~="from-amber-950/30"], [class~="from-amber-950/40"]) {
+  background-image: linear-gradient(135deg, #fff7df, #fffdf7) !important;
+}
+
+body.helpdesk-light .helpdesk-app :is([class~="from-indigo-950/30"], [class~="from-indigo-950/40"]) {
+  background-image: linear-gradient(135deg, #f1f1ff, #fafaff) !important;
+}
+
+body.helpdesk-light .helpdesk-app .hover\:bg-slate-700:hover,
+body.helpdesk-light .helpdesk-app .hover\:bg-slate-800:hover,
+body.helpdesk-light .helpdesk-app .hover\:bg-slate-800\/30:hover,
+body.helpdesk-light .helpdesk-app .hover\:bg-slate-800\/40:hover,
+body.helpdesk-light .helpdesk-app .hover\:bg-slate-800\/50:hover,
+body.helpdesk-light .helpdesk-app .hover\:bg-slate-800\/80:hover,
+body.helpdesk-light .helpdesk-app .hover\:bg-slate-800\/90:hover,
+body.helpdesk-light .helpdesk-app .hover\:bg-slate-900:hover,
+body.helpdesk-light .helpdesk-app .hover\:bg-slate-900\/90:hover {
+  background-color: #e5edf4 !important;
+}
+
+body.helpdesk-light .helpdesk-app .hover\:text-slate-200:hover,
+body.helpdesk-light .helpdesk-app .hover\:text-white:hover {
+  color: #14263a !important;
+}
+
+body.helpdesk-light .helpdesk-app input,
+body.helpdesk-light .helpdesk-app textarea,
+body.helpdesk-light .helpdesk-app select {
+  color-scheme: light;
+}
+
+body.helpdesk-light .helpdesk-app input::placeholder,
+body.helpdesk-light .helpdesk-app textarea::placeholder {
+  color: #8291a2 !important;
+  opacity: 1;
+}
+
+body.helpdesk-light .helpdesk-app select option {
+  color: #24384d;
+  background: #fff;
+}
+
+body.helpdesk-light .helpdesk-app table {
+  color: #30465c;
+}
+
+body.helpdesk-light .helpdesk-app thead {
+  background: #edf3f8;
+}
+
+body.helpdesk-light .helpdesk-app tbody tr:hover {
+  background-color: #f1f6fa;
+}
+
+body.helpdesk-light .helpdesk-app .fill-slate-300 {
+  fill: #526477 !important;
+}
+
+body.helpdesk-light .helpdesk-app .recharts-cartesian-grid line {
+  stroke: #d9e3ec;
+}
+
+body.helpdesk-light .helpdesk-app .recharts-text {
+  fill: #64778b;
+}
+
+body.helpdesk-light .helpdesk-app .recharts-default-tooltip {
+  color: #26384c !important;
+  background: #fff !important;
+  border-color: #d2dde7 !important;
+  box-shadow: 0 12px 30px rgba(42, 65, 88, .14);
+}
+
+body.helpdesk-light ::selection {
+  color: #fff;
+  background: #1683c0;
+}
+
+body.helpdesk-theme-transitioning .mesa-sidebar *,
+body.helpdesk-theme-transitioning .helpdesk-main,
+body.helpdesk-theme-transitioning .helpdesk-main * {
+  transition-duration: .24s !important;
+}
+
+@media (max-width: 850px) {
+  .helpdesk-main,
+  .mesa-sidebar.is-collapsed + .helpdesk-main {
+    margin-left: 0;
+  }
+
+  .mesa-mobile-menu-trigger {
+    display: flex;
+  }
+
+  .mesa-sidebar,
+  .mesa-sidebar.is-collapsed {
+    width: 280px;
+    transform: translateX(-100%);
+  }
+
+  .mesa-sidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-top {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .mesa-sidebar.is-collapsed .mesa-sidebar-brand-copy,
+  .mesa-sidebar.is-collapsed .mesa-nav-group-toggle .mesa-nav-label,
+  .mesa-sidebar.is-collapsed .mesa-nav-caret,
+  .mesa-sidebar.is-collapsed .mesa-side-user-copy,
+  .mesa-sidebar.is-collapsed .mesa-side-secondary span {
+    display: block;
+  }
+
+  .mesa-sidebar-backdrop.is-visible {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesa-sidebar,
+  .mesa-sidebar *,
+  .helpdesk-main {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@keyframes mesaSidebarEnter {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Capa visual final: tokens institucionales, profundidad y estados semánticos. */
+body.helpdesk-light {
+  --hd-canvas: #e8eff6;
+  --hd-main: #eef4f8;
+  --hd-surface: #ffffff;
+  --hd-surface-soft: #f4f7fa;
+  --hd-surface-muted: #eaf1f6;
+  --hd-surface-strong: #e1eaf2;
+  --hd-border: #c5d2df;
+  --hd-border-soft: #d3dee8;
+  --hd-text: #13283e;
+  --hd-text-secondary: #4d6378;
+  --hd-text-muted: #6b7e91;
+  --hd-blue-soft: #e2f0fb;
+  --hd-shadow-sm: 0 1px 2px rgba(25, 54, 82, .08), 0 5px 14px rgba(25, 54, 82, .05);
+  --hd-shadow-md: 0 10px 28px rgba(27, 55, 82, .11), 0 2px 6px rgba(27, 55, 82, .06);
+  background: var(--hd-canvas);
+}
+
+body.helpdesk-light .helpdesk-app,
+body.helpdesk-light .helpdesk-main {
+  color: var(--hd-text);
+  background: var(--hd-canvas) !important;
+}
+
+body.helpdesk-light .helpdesk-main > main {
+  background:
+    radial-gradient(circle at 88% 2%, rgba(19, 154, 207, .08), transparent 24rem),
+    linear-gradient(145deg, #f1f6fa 0%, var(--hd-main) 48%, #e6eef5 100%) !important;
+}
+
+body.helpdesk-light .helpdesk-main > header {
+  background: rgba(248, 251, 253, .96) !important;
+  border-color: #c6d4e0 !important;
+  box-shadow: 0 5px 18px rgba(35, 63, 89, .09);
+}
+
+body.helpdesk-light .mesa-sidebar {
+  background: #f8fafc;
+  border-color: #cbd7e2;
+  box-shadow: 5px 0 22px rgba(28, 56, 82, .08);
+}
+
+body.helpdesk-light .mesa-sidebar-toggle,
+body.helpdesk-light .mesa-sidebar-search-shell {
+  background: #edf3f8;
+  border-color: #c7d4e0;
+}
+
+body.helpdesk-light .mesa-nav-primary,
+body.helpdesk-light .mesa-side-user {
+  background: #e9f0f7;
+  border-color: #cbd8e3;
+}
+
+body.helpdesk-light .mesa-side-secondary {
+  background: #f3f7fa;
+  border-color: #d0dbe5;
+}
+
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/30"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/40"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/50"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/60"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/70"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/80"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-950/90"] {
+  background-color: var(--hd-surface-soft) !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/60"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/70"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/80"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/85"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/90"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-900/95"] {
+  background-color: var(--hd-surface) !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/20"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/30"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/40"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/50"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/60"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/70"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/80"],
+body.helpdesk-light .helpdesk-app [class~="bg-slate-800/90"] {
+  background-color: var(--hd-surface-muted) !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="bg-slate-700"] {
+  background-color: var(--hd-surface-strong) !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="border-slate-900"],
+body.helpdesk-light .helpdesk-app [class~="border-slate-800"],
+body.helpdesk-light .helpdesk-app [class~="border-slate-800/60"],
+body.helpdesk-light .helpdesk-app [class~="border-slate-800/80"],
+body.helpdesk-light .helpdesk-app [class~="border-slate-800/90"] {
+  border-color: var(--hd-border-soft) !important;
+}
+
+body.helpdesk-light .helpdesk-app [class~="border-slate-700"],
+body.helpdesk-light .helpdesk-app [class~="border-slate-700/80"] {
+  border-color: var(--hd-border) !important;
+}
+
+body.helpdesk-light .hd-panel,
+body.helpdesk-light .hd-metric-card,
+body.helpdesk-light .helpdesk-app article[class~="rounded-3xl"],
+body.helpdesk-light .helpdesk-app section[class~="rounded-2xl"] {
+  background: var(--hd-surface) !important;
+  border-color: var(--hd-border-soft) !important;
+  box-shadow: var(--hd-shadow-md) !important;
+}
+
+body.helpdesk-light .hd-page-header {
+  padding-bottom: .25rem;
+}
+
+body.helpdesk-light .hd-dashboard-hero {
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, .96), rgba(234, 244, 251, .96)),
+    linear-gradient(90deg, #ffffff, #dceef8) !important;
+  border-color: #bfd2e1 !important;
+  box-shadow: 0 14px 34px rgba(34, 72, 101, .13) !important;
+}
+
+body.helpdesk-light .hd-dashboard-hero > div:last-child > div {
+  background: rgba(238, 245, 249, .94) !important;
+  border-color: #c5d4df !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), var(--hd-shadow-sm) !important;
+}
+
+body.helpdesk-light .hd-ai-attention {
+  background: linear-gradient(135deg, #fff6d9, #fffdf4 72%) !important;
+  border-color: #e7c66d !important;
+  box-shadow: 0 12px 30px rgba(132, 91, 16, .13) !important;
+}
+
+body.helpdesk-light .hd-visits-summary {
+  background: linear-gradient(145deg, #ffffff, #f2f7fa) !important;
+  border-color: #c7d7e2 !important;
+}
+
+body.helpdesk-light .helpdesk-app :is(
+  #kpi-abiertos,
+  #kpi-nuevos,
+  #kpi-asignados,
+  #kpi-en-proceso,
+  #kpi-pendientes,
+  #kpi-en-espera,
+  #kpi-resueltos,
+  #kpi-cerrados,
+  #kpi-vencidos,
+  #kpi-sin-asignar
+) {
+  position: relative;
+  overflow: hidden;
+  background: var(--hd-surface) !important;
+  border-color: #cad6e1 !important;
+  box-shadow: var(--hd-shadow-sm);
+}
+
+body.helpdesk-light .helpdesk-app :is(
+  #kpi-abiertos,
+  #kpi-nuevos,
+  #kpi-asignados,
+  #kpi-en-proceso,
+  #kpi-pendientes,
+  #kpi-en-espera,
+  #kpi-resueltos,
+  #kpi-cerrados,
+  #kpi-vencidos,
+  #kpi-sin-asignar
+)::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  content: '';
+  background: #6b8297;
+}
+
+body.helpdesk-light #kpi-nuevos::before { background: #0ea5c6; }
+body.helpdesk-light #kpi-asignados::before { background: #6366f1; }
+body.helpdesk-light #kpi-en-proceso::before { background: #2563eb; }
+body.helpdesk-light #kpi-pendientes::before { background: #d28a0d; }
+body.helpdesk-light #kpi-en-espera::before { background: #8b5cf6; }
+body.helpdesk-light #kpi-resueltos::before { background: #079669; }
+body.helpdesk-light #kpi-cerrados::before { background: #64748b; }
+body.helpdesk-light #kpi-vencidos::before { background: #e11d48; }
+body.helpdesk-light #kpi-sin-asignar::before { background: #ea580c; }
+
+body.helpdesk-light .helpdesk-app :is(
+  #kpi-abiertos,
+  #kpi-nuevos,
+  #kpi-asignados,
+  #kpi-en-proceso,
+  #kpi-pendientes,
+  #kpi-en-espera,
+  #kpi-resueltos,
+  #kpi-cerrados,
+  #kpi-vencidos,
+  #kpi-sin-asignar
+):hover {
+  background: #f8fbfd !important;
+  border-color: #84b7d4 !important;
+  box-shadow: 0 12px 24px rgba(32, 70, 99, .15) !important;
+}
+
+body.helpdesk-light .hd-stat-card {
+  box-shadow: var(--hd-shadow-sm);
+}
+
+body.helpdesk-light .hd-stat-blue { background: #eaf4ff !important; }
+body.helpdesk-light .hd-stat-amber { background: #fff5db !important; }
+body.helpdesk-light .hd-stat-emerald { background: #e6f7ef !important; }
+body.helpdesk-light .hd-stat-rose { background: #ffedf1 !important; }
+body.helpdesk-light .hd-stat-violet { background: #f1edff !important; }
+
+body.helpdesk-light .helpdesk-app :is(
+  [class~="bg-blue-500/5"], [class~="bg-blue-500/10"], [class~="bg-blue-500/20"],
+  [class~="bg-blue-600/20"], [class~="bg-blue-950/20"], [class~="bg-blue-950/30"]
+) { background-color: #e2f0fb !important; }
+body.helpdesk-light .helpdesk-app :is(
+  [class~="bg-emerald-500/5"], [class~="bg-emerald-500/10"], [class~="bg-emerald-500/20"],
+  [class~="bg-emerald-950/20"], [class~="bg-emerald-950/30"]
+) { background-color: #e2f5ec !important; }
+body.helpdesk-light .helpdesk-app :is(
+  [class~="bg-amber-500/5"], [class~="bg-amber-500/10"], [class~="bg-amber-500/20"], [class~="bg-amber-500/30"],
+  [class~="bg-amber-600/30"], [class~="bg-amber-950/20"], [class~="bg-amber-950/30"], [class~="bg-amber-950/40"]
+) { background-color: #fff2cf !important; }
+body.helpdesk-light .helpdesk-app :is(
+  [class~="bg-rose-500/5"], [class~="bg-rose-500/10"], [class~="bg-rose-500/20"],
+  [class~="bg-rose-950/20"], [class~="bg-rose-950/30"], [class~="bg-rose-950/40"]
+) { background-color: #fde8ed !important; }
+body.helpdesk-light .helpdesk-app :is(
+  [class~="bg-indigo-500/5"], [class~="bg-indigo-500/10"], [class~="bg-indigo-500/20"],
+  [class~="bg-indigo-950/20"], [class~="bg-indigo-950/30"], [class~="bg-indigo-950/40"],
+  [class~="bg-violet-500/5"], [class~="bg-violet-500/10"], [class~="bg-violet-500/20"],
+  [class~="bg-purple-500/10"], [class~="bg-purple-500/20"], [class~="bg-purple-600/30"]
+) { background-color: #eeeafd !important; }
+
+body.helpdesk-light .helpdesk-app input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.helpdesk-light .helpdesk-app textarea,
+body.helpdesk-light .helpdesk-app select {
+  color: var(--hd-text) !important;
+  background-color: #fff !important;
+  border-color: #b9c8d6 !important;
+  box-shadow: inset 0 1px 2px rgba(25, 54, 82, .05);
+}
+
+body.helpdesk-light .helpdesk-app input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+body.helpdesk-light .helpdesk-app textarea:focus,
+body.helpdesk-light .helpdesk-app select:focus {
+  border-color: #1689c2 !important;
+  box-shadow: 0 0 0 3px rgba(14, 138, 194, .15), inset 0 1px 2px rgba(25, 54, 82, .04) !important;
+  outline: none;
+}
+
+body.helpdesk-light .helpdesk-app :is(input, textarea, select):disabled {
+  color: #718397 !important;
+  background: #e5ebf0 !important;
+  border-color: #ccd6df !important;
+  opacity: .78;
+}
+
+body.helpdesk-light .helpdesk-app input::placeholder,
+body.helpdesk-light .helpdesk-app textarea::placeholder {
+  color: #718397 !important;
+}
+
+body.helpdesk-light .helpdesk-app input[type="checkbox"],
+body.helpdesk-light .helpdesk-app input[type="radio"] {
+  accent-color: #087fb5;
+}
+
+body.helpdesk-light .hd-button-secondary {
+  color: #29445c !important;
+  background: #e7eef4 !important;
+  border-color: #bdccd9 !important;
+  box-shadow: var(--hd-shadow-sm);
+}
+
+body.helpdesk-light .hd-button-secondary:hover {
+  color: #12324d !important;
+  background: #dae7ef !important;
+  border-color: #9fb5c7 !important;
+}
+
+body.helpdesk-light .hd-button-danger {
+  background: #fde8ed !important;
+}
+
+body.helpdesk-light .helpdesk-app table {
+  color: #263f56;
+  background: var(--hd-surface);
+}
+
+body.helpdesk-light .helpdesk-app thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #e5edf5 !important;
+  box-shadow: inset 0 -1px 0 #c5d3df;
+}
+
+body.helpdesk-light .helpdesk-app thead th,
+body.helpdesk-light .helpdesk-app thead td {
+  color: #435a70 !important;
+  background: #e5edf5 !important;
+}
+
+body.helpdesk-light .helpdesk-app tbody tr {
+  background: #fff;
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+
+body.helpdesk-light .helpdesk-app tbody tr:nth-child(even) {
+  background: #f6f9fc;
+}
+
+body.helpdesk-light .helpdesk-app tbody tr:hover {
+  background: #e8f3fa !important;
+  box-shadow: inset 3px 0 0 #149bca;
+}
+
+body.helpdesk-light .helpdesk-app tbody td {
+  border-color: #d9e3ec !important;
+}
+
+body.helpdesk-light .helpdesk-app [role="dialog"],
+body.helpdesk-light .helpdesk-app aside.fixed[class~="bg-slate-900"] {
+  background: #f8fbfd !important;
+  border-color: #bdccd9 !important;
+  box-shadow: 0 28px 70px rgba(16, 37, 57, .28) !important;
+}
+
+body.helpdesk-light .helpdesk-app [role="dialog"] [class~="border-b"],
+body.helpdesk-light .helpdesk-app aside.fixed[class~="bg-slate-900"] [class~="border-b"] {
+  background-color: #eef4f8;
+}
+
+body.helpdesk-light .helpdesk-app [role="dialog"] [class~="border-t"],
+body.helpdesk-light .helpdesk-app aside.fixed[class~="bg-slate-900"] [class~="border-t"] {
+  background-color: #f1f6f9;
+}
+
+body.helpdesk-light .helpdesk-app [data-visit-status] {
+  position: relative;
+  overflow: hidden;
+  background: #fff !important;
+  border-color: #cbd7e2 !important;
+}
+
+body.helpdesk-light .helpdesk-app [data-visit-status]::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  content: '';
+  background: #4f7ea0;
+}
+
+body.helpdesk-light .helpdesk-app [data-visit-status="Programada"]::before,
+body.helpdesk-light .helpdesk-app [data-visit-status="Pendiente"]::before { background: #2583c5; }
+body.helpdesk-light .helpdesk-app [data-visit-status="Técnico asignado"]::before { background: #6366f1; }
+body.helpdesk-light .helpdesk-app [data-visit-status="En camino"]::before { background: #d28a0d; }
+body.helpdesk-light .helpdesk-app [data-visit-status="En sitio"]::before,
+body.helpdesk-light .helpdesk-app [data-visit-status="En atención"]::before { background: #8b5cf6; }
+body.helpdesk-light .helpdesk-app [data-visit-status="Resuelta"]::before { background: #079669; }
+body.helpdesk-light .helpdesk-app [data-visit-status="No resuelta"]::before { background: #e11d48; }
+
+body.helpdesk-light .helpdesk-app .recharts-cartesian-grid line {
+  stroke: #cedae5;
+}
+
+body.helpdesk-light .helpdesk-app .recharts-text {
+  fill: #526a80;
+}
+
+body.helpdesk-light .helpdesk-app .recharts-default-tooltip {
+  color: var(--hd-text) !important;
+  background: #fff !important;
+  border: 1px solid #bccbd8 !important;
+  box-shadow: var(--hd-shadow-md);
+}
+
+body.helpdesk-light .hd-empty-state {
+  color: #60758a !important;
+  background: rgba(244, 248, 251, .75);
+  border-color: #b8c8d6 !important;
+}
+
+body.helpdesk-light .helpdesk-app :focus-visible {
+  outline: 3px solid rgba(12, 135, 190, .32);
+  outline-offset: 2px;
+}
+
+body.helpdesk-light .helpdesk-app ::-webkit-scrollbar-thumb {
+  background: #aebfcd;
+  border: 3px solid #edf3f7;
+}
+
+body.helpdesk-light .helpdesk-app ::-webkit-scrollbar-track {
+  background: #edf3f7;
+}
+
+/* Placas semánticas: color con significado operativo, no decorativo. */
+body.helpdesk-light .helpdesk-app :is(
+  #kpi-abiertos,
+  #kpi-nuevos,
+  #kpi-asignados,
+  #kpi-en-proceso,
+  #kpi-pendientes,
+  #kpi-en-espera,
+  #kpi-resueltos,
+  #kpi-cerrados,
+  #kpi-vencidos,
+  #kpi-sin-asignar
+) {
+  background: linear-gradient(135deg, var(--kpi-tint), rgba(255, 255, 255, .92)) !important;
+  border-color: var(--kpi-border) !important;
+  box-shadow: 0 8px 18px var(--kpi-shadow) !important;
+}
+
+body.helpdesk-light #kpi-abiertos {
+  --kpi-tint: #eaf3fb;
+  --kpi-border: #a8c5dc;
+  --kpi-shadow: rgba(52, 101, 139, .10);
+}
+body.helpdesk-light #kpi-nuevos {
+  --kpi-tint: #e2f7fb;
+  --kpi-border: #91ceda;
+  --kpi-shadow: rgba(14, 165, 198, .10);
+}
+body.helpdesk-light #kpi-asignados {
+  --kpi-tint: #ececff;
+  --kpi-border: #b9b8ed;
+  --kpi-shadow: rgba(99, 102, 241, .10);
+}
+body.helpdesk-light #kpi-en-proceso {
+  --kpi-tint: #e7f0ff;
+  --kpi-border: #a8c3ed;
+  --kpi-shadow: rgba(37, 99, 235, .10);
+}
+body.helpdesk-light #kpi-pendientes {
+  --kpi-tint: #fff4d7;
+  --kpi-border: #e4c477;
+  --kpi-shadow: rgba(176, 113, 9, .11);
+}
+body.helpdesk-light #kpi-en-espera {
+  --kpi-tint: #f2eaff;
+  --kpi-border: #c8afe9;
+  --kpi-shadow: rgba(139, 92, 246, .10);
+}
+body.helpdesk-light #kpi-resueltos {
+  --kpi-tint: #e3f7ed;
+  --kpi-border: #9bd3bc;
+  --kpi-shadow: rgba(7, 150, 105, .10);
+}
+body.helpdesk-light #kpi-cerrados {
+  --kpi-tint: #edf2f6;
+  --kpi-border: #b8c5d0;
+  --kpi-shadow: rgba(71, 85, 105, .09);
+}
+body.helpdesk-light #kpi-vencidos {
+  --kpi-tint: #ffe6ec;
+  --kpi-border: #eb94a7;
+  --kpi-shadow: rgba(225, 29, 72, .13);
+}
+body.helpdesk-light #kpi-sin-asignar {
+  --kpi-tint: #fff0df;
+  --kpi-border: #e7b07e;
+  --kpi-shadow: rgba(234, 88, 12, .10);
+}
+
+body.helpdesk-light .helpdesk-app :is(
+  #kpi-abiertos,
+  #kpi-nuevos,
+  #kpi-asignados,
+  #kpi-en-proceso,
+  #kpi-pendientes,
+  #kpi-en-espera,
+  #kpi-resueltos,
+  #kpi-cerrados,
+  #kpi-vencidos,
+  #kpi-sin-asignar
+):hover {
+  background: linear-gradient(135deg, var(--kpi-tint), #fff 76%) !important;
+  border-color: var(--kpi-border) !important;
+  box-shadow: 0 13px 26px var(--kpi-shadow) !important;
+}
+
+body.helpdesk-light .hd-stat-card {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--stat-border) !important;
+  background: linear-gradient(135deg, var(--stat-tint), rgba(255, 255, 255, .9)) !important;
+}
+
+body.helpdesk-light .hd-stat-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  content: '';
+  background: var(--stat-accent);
+}
+
+body.helpdesk-light .hd-stat-blue { --stat-tint: #e8f3ff; --stat-border: #a8c9e8; --stat-accent: #2583c5; }
+body.helpdesk-light .hd-stat-amber { --stat-tint: #fff3d5; --stat-border: #e2c06a; --stat-accent: #d28a0d; }
+body.helpdesk-light .hd-stat-emerald { --stat-tint: #e2f7ec; --stat-border: #98d3ba; --stat-accent: #079669; }
+body.helpdesk-light .hd-stat-rose { --stat-tint: #ffe8ed; --stat-border: #eb9bad; --stat-accent: #e11d48; }
+body.helpdesk-light .hd-stat-violet { --stat-tint: #f1eaff; --stat-border: #c7abe9; --stat-accent: #8b5cf6; }
+
+body.helpdesk-light .helpdesk-app [data-visit-status] {
+  background: linear-gradient(120deg, var(--visit-tint), rgba(255, 255, 255, .95) 72%) !important;
+  border-color: var(--visit-border) !important;
+  box-shadow: 0 8px 20px var(--visit-shadow) !important;
+}
+
+body.helpdesk-light .helpdesk-app [data-visit-status="Programada"],
+body.helpdesk-light .helpdesk-app [data-visit-status="Pendiente"] {
+  --visit-tint: #e8f3ff; --visit-border: #aac9e4; --visit-shadow: rgba(37, 131, 197, .08);
+}
+body.helpdesk-light .helpdesk-app [data-visit-status="Técnico asignado"] {
+  --visit-tint: #eeeeff; --visit-border: #bab9ea; --visit-shadow: rgba(99, 102, 241, .08);
+}
+body.helpdesk-light .helpdesk-app [data-visit-status="En camino"] {
+  --visit-tint: #fff3d4; --visit-border: #e2c06a; --visit-shadow: rgba(210, 138, 13, .09);
+}
+body.helpdesk-light .helpdesk-app [data-visit-status="En sitio"],
+body.helpdesk-light .helpdesk-app [data-visit-status="En atención"] {
+  --visit-tint: #f2eaff; --visit-border: #c8afe9; --visit-shadow: rgba(139, 92, 246, .08);
+}
+body.helpdesk-light .helpdesk-app [data-visit-status="Resuelta"] {
+  --visit-tint: #e3f7ed; --visit-border: #9bd3bc; --visit-shadow: rgba(7, 150, 105, .08);
+}
+body.helpdesk-light .helpdesk-app [data-visit-status="No resuelta"] {
+  --visit-tint: #ffe7ed; --visit-border: #eb97a9; --visit-shadow: rgba(225, 29, 72, .10);
+}
+
+body.helpdesk-light .hd-attention-card {
+  background: linear-gradient(135deg, var(--attention-tint), rgba(255, 255, 255, .94)) !important;
+  border-color: var(--attention-border) !important;
+  box-shadow: 0 5px 14px var(--attention-shadow);
+}
+
+body.helpdesk-light .hd-attention-card:hover {
+  background: linear-gradient(135deg, var(--attention-tint), #fff 78%) !important;
+  border-color: var(--attention-accent) !important;
+}
+
+body.helpdesk-light [data-attention-tone="info"] {
+  --attention-tint: #e8f3ff; --attention-border: #b0cae1; --attention-accent: #2583c5; --attention-shadow: rgba(37, 131, 197, .08);
+}
+body.helpdesk-light [data-attention-tone="success"] {
+  --attention-tint: #e3f7ed; --attention-border: #a4d5c0; --attention-accent: #079669; --attention-shadow: rgba(7, 150, 105, .08);
+}
+body.helpdesk-light [data-attention-tone="danger"] {
+  --attention-tint: #ffe7ed; --attention-border: #eba0b0; --attention-accent: #e11d48; --attention-shadow: rgba(225, 29, 72, .09);
+}
+body.helpdesk-light [data-attention-tone="followup"] {
+  --attention-tint: #f2eaff; --attention-border: #ccb6e9; --attention-accent: #8b5cf6; --attention-shadow: rgba(139, 92, 246, .08);
+}
+
+/* Pasteles semánticos: el color comunica estado; las superficies de lectura permanecen neutras. */
+body.helpdesk-light .helpdesk-app {
+  --hd-pastel-blue: #eaf5ff;
+  --hd-pastel-indigo: #f0efff;
+  --hd-pastel-amber: #fff6dc;
+  --hd-pastel-orange: #fff0e5;
+  --hd-pastel-violet: #f4efff;
+  --hd-pastel-green: #eaf8f0;
+  --hd-pastel-rose: #fff0f3;
+  --hd-pastel-slate: #f1f5f8;
+}
+
+body.helpdesk-light .helpdesk-app [data-quick-view]:not([class~="bg-blue-600"]) {
+  border-color: #c6d5df !important;
+  background: var(--hd-pastel-slate) !important;
+}
+body.helpdesk-light .helpdesk-app [data-quick-view="new"]:not([class~="bg-blue-600"]),
+body.helpdesk-light .helpdesk-app [data-quick-view="mine"]:not([class~="bg-blue-600"]),
+body.helpdesk-light .helpdesk-app [data-quick-view="working"]:not([class~="bg-blue-600"]) { background: var(--hd-pastel-blue) !important; border-color: #a9cae5 !important; }
+body.helpdesk-light .helpdesk-app [data-quick-view="waiting"]:not([class~="bg-blue-600"]),
+body.helpdesk-light .helpdesk-app [data-quick-view="slaRisk"]:not([class~="bg-blue-600"]),
+body.helpdesk-light .helpdesk-app [data-quick-view="priority"]:not([class~="bg-blue-600"]) { background: var(--hd-pastel-amber) !important; border-color: #e3c978 !important; }
+body.helpdesk-light .helpdesk-app [data-quick-view="approval"]:not([class~="bg-blue-600"]) { background: var(--hd-pastel-violet) !important; border-color: #ccb8ea !important; }
+body.helpdesk-light .helpdesk-app [data-quick-view="resolved"]:not([class~="bg-blue-600"]),
+body.helpdesk-light .helpdesk-app [data-quick-view="myResolved"]:not([class~="bg-blue-600"]) { background: var(--hd-pastel-green) !important; border-color: #a1d5bd !important; }
+body.helpdesk-light .helpdesk-app [data-quick-view="unassigned"]:not([class~="bg-blue-600"]) { background: var(--hd-pastel-orange) !important; border-color: #edc39f !important; }
+
+body.helpdesk-light .helpdesk-app [data-ticket-status] {
+  --ticket-tint: var(--hd-pastel-blue);
+  --ticket-rail: #2583c5;
+  background: linear-gradient(90deg, var(--ticket-tint), rgba(255,255,255,.94) 44%) !important;
+}
+body.helpdesk-light .helpdesk-app tr[data-ticket-status] > td:first-child,
+body.helpdesk-light .helpdesk-app article[data-ticket-status],
+body.helpdesk-light .helpdesk-app div[data-ticket-status] { box-shadow: inset 4px 0 0 var(--ticket-rail); }
+body.helpdesk-light .helpdesk-app [data-ticket-status="Pendiente"],
+body.helpdesk-light .helpdesk-app [data-ticket-status="En Espera"],
+body.helpdesk-light .helpdesk-app [data-ticket-status="Seguimiento"] { --ticket-tint: var(--hd-pastel-amber); --ticket-rail: #d28a0d; }
+body.helpdesk-light .helpdesk-app [data-ticket-status="Esperando aprobación"] { --ticket-tint: var(--hd-pastel-violet); --ticket-rail: #8b5cf6; }
+body.helpdesk-light .helpdesk-app [data-ticket-status="Resuelto"] { --ticket-tint: var(--hd-pastel-green); --ticket-rail: #079669; }
+body.helpdesk-light .helpdesk-app [data-ticket-status="Cerrado"] { --ticket-tint: var(--hd-pastel-slate); --ticket-rail: #64748b; }
+body.helpdesk-light .helpdesk-app [data-ticket-overdue="true"] { --ticket-tint: var(--hd-pastel-rose); --ticket-rail: #e11d48; }
+body.helpdesk-light .helpdesk-app [data-ticket-priority="Crítica"] { --ticket-rail: #be123c; }
+body.helpdesk-light .helpdesk-app tr[data-ticket-status]:hover { background: linear-gradient(90deg, var(--ticket-tint), #f8fbfd 64%) !important; }
+
+body.helpdesk-light .helpdesk-app [data-attention-kind],
+body.helpdesk-light .helpdesk-app [data-metric-tone] {
+  --semantic-tint: var(--hd-pastel-blue);
+  --semantic-border: #a9cae5;
+  --semantic-rail: #2583c5;
+  border-color: var(--semantic-border) !important;
+  background: linear-gradient(110deg, var(--semantic-tint), rgba(255,255,255,.94) 76%) !important;
+  box-shadow: inset 4px 0 0 var(--semantic-rail);
+}
+body.helpdesk-light .helpdesk-app [data-attention-kind="approval"],
+body.helpdesk-light .helpdesk-app [data-metric-tone="approval"] { --semantic-tint: var(--hd-pastel-violet); --semantic-border: #ccb8ea; --semantic-rail: #8b5cf6; }
+body.helpdesk-light .helpdesk-app [data-attention-kind="urgent"] { --semantic-tint: var(--hd-pastel-rose); --semantic-border: #eca1b1; --semantic-rail: #e11d48; }
+body.helpdesk-light .helpdesk-app [data-attention-kind="resumed"] { --semantic-tint: var(--hd-pastel-amber); --semantic-border: #e3c978; --semantic-rail: #d28a0d; }
+body.helpdesk-light .helpdesk-app [data-attention-kind="evidence"] { --semantic-tint: var(--hd-pastel-indigo); --semantic-border: #c4c0e9; --semantic-rail: #6366f1; }
+body.helpdesk-light .helpdesk-app [data-metric-tone="active"] { --semantic-tint: var(--hd-pastel-amber); --semantic-border: #e3c978; --semantic-rail: #d28a0d; }
+body.helpdesk-light .helpdesk-app [data-metric-tone="resolved"] { --semantic-tint: var(--hd-pastel-green); --semantic-border: #a1d5bd; --semantic-rail: #079669; }
+
+body.helpdesk-light .helpdesk-app [data-flow-tone] {
+  --flow-tint: var(--hd-pastel-violet);
+  --flow-border: #ccb8ea;
+  --flow-rail: #8b5cf6;
+  border-color: var(--flow-border) !important;
+  background: linear-gradient(110deg, var(--flow-tint), rgba(255,255,255,.96) 72%) !important;
+  box-shadow: inset 4px 0 0 var(--flow-rail), 0 6px 16px rgba(47, 63, 78, .06);
+}
+body.helpdesk-light .helpdesk-app [data-flow-tone="followup"] {
+  --flow-tint: var(--hd-pastel-amber);
+  --flow-border: #e3c978;
+  --flow-rail: #d28a0d;
+}
+body.helpdesk-light .helpdesk-app [data-flow-tone="solution"] {
+  --flow-tint: var(--hd-pastel-green);
+  --flow-border: #a1d5bd;
+  --flow-rail: #079669;
+}
+
+body.helpdesk-light .helpdesk-app [data-preview-field] {
+  border-color: #cbd8e1 !important;
+  background: var(--hd-pastel-slate) !important;
+}
+body.helpdesk-light .helpdesk-app [data-preview-field="estado"] {
+  border-color: #a9cae5 !important;
+  background: var(--hd-pastel-blue) !important;
+}
+body.helpdesk-light .helpdesk-app [data-preview-field="estado"][data-preview-value="Pendiente"],
+body.helpdesk-light .helpdesk-app [data-preview-field="estado"][data-preview-value="En Espera"],
+body.helpdesk-light .helpdesk-app [data-preview-field="estado"][data-preview-value="Seguimiento"] {
+  border-color: #e3c978 !important;
+  background: var(--hd-pastel-amber) !important;
+}
+body.helpdesk-light .helpdesk-app [data-preview-field="estado"][data-preview-value="Esperando aprobación"] {
+  border-color: #ccb8ea !important;
+  background: var(--hd-pastel-violet) !important;
+}
+body.helpdesk-light .helpdesk-app [data-preview-field="estado"][data-preview-value="Resuelto"],
+body.helpdesk-light .helpdesk-app [data-preview-field="estado"][data-preview-value="Cerrado"] {
+  border-color: #a1d5bd !important;
+  background: var(--hd-pastel-green) !important;
+}
+body.helpdesk-light .helpdesk-app [data-preview-field="prioridad"] {
+  border-color: #e3c978 !important;
+  background: var(--hd-pastel-amber) !important;
+}
+body.helpdesk-light .helpdesk-app [data-preview-field="prioridad"][data-preview-value="Crítica"] {
+  border-color: #eca1b1 !important;
+  background: var(--hd-pastel-rose) !important;
+}
+body.helpdesk-light .helpdesk-app [data-preview-field="sla"] {
+  border-color: #a1d5bd !important;
+  background: var(--hd-pastel-green) !important;
+}
+body.helpdesk-light .helpdesk-app [data-preview-field="sla"][data-preview-value="En riesgo"] {
+  border-color: #e3c978 !important;
+  background: var(--hd-pastel-amber) !important;
+}
+body.helpdesk-light .helpdesk-app [data-preview-field="sla"][data-preview-value="Vencido"] {
+  border-color: #eca1b1 !important;
+  background: var(--hd-pastel-rose) !important;
+}
+
+body.helpdesk-light .helpdesk-app [data-detail-field] {
+  padding: .75rem;
+  border: 1px solid #cbd8e1;
+  border-radius: .85rem;
+  background: var(--hd-pastel-slate);
+}
+body.helpdesk-light .helpdesk-app [data-detail-field="estado"] {
+  border-color: #a9cae5;
+  background: var(--hd-pastel-blue);
+}
+body.helpdesk-light .helpdesk-app [data-detail-field="estado"][data-detail-value="Pendiente"],
+body.helpdesk-light .helpdesk-app [data-detail-field="estado"][data-detail-value="En Espera"],
+body.helpdesk-light .helpdesk-app [data-detail-field="estado"][data-detail-value="Seguimiento"] {
+  border-color: #e3c978;
+  background: var(--hd-pastel-amber);
+}
+body.helpdesk-light .helpdesk-app [data-detail-field="estado"][data-detail-value="Esperando aprobación"] {
+  border-color: #ccb8ea;
+  background: var(--hd-pastel-violet);
+}
+body.helpdesk-light .helpdesk-app [data-detail-field="estado"][data-detail-value="Resuelto"],
+body.helpdesk-light .helpdesk-app [data-detail-field="estado"][data-detail-value="Cerrado"] {
+  border-color: #a1d5bd;
+  background: var(--hd-pastel-green);
+}
+body.helpdesk-light .helpdesk-app [data-detail-field="prioridad"] {
+  border-color: #e3c978;
+  background: var(--hd-pastel-amber);
+}
+body.helpdesk-light .helpdesk-app [data-detail-field="prioridad"][data-detail-value="Alta"],
+body.helpdesk-light .helpdesk-app [data-detail-field="prioridad"][data-detail-value="Crítica"] {
+  border-color: #eca1b1;
+  background: var(--hd-pastel-rose);
+}
+
+body.helpdesk-light .helpdesk-app :is([data-ticket-status], [data-attention-kind], [data-attention-tone], [data-flow-tone], [data-metric-tone], [data-preview-field], [data-detail-field]) :is(.text-slate-500, .text-slate-600) {
+  color: #526476 !important;
+}
+body.helpdesk-light .helpdesk-app :is([data-ticket-status], [data-attention-kind], [data-flow-tone], [data-preview-field], [data-detail-field]) .text-slate-400 {
+  color: #3f5162 !important;
+}
+
+@media (max-width: 767px) {
+  body.helpdesk-light .helpdesk-app article[data-ticket-status] {
+    background: linear-gradient(105deg, var(--ticket-tint), rgba(255,255,255,.96) 78%) !important;
+  }
+  body.helpdesk-light .helpdesk-app [data-flow-tone] {
+    background: linear-gradient(125deg, var(--flow-tint), rgba(255,255,255,.97) 86%) !important;
+  }
+}

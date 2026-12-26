@@ -1,0 +1,6 @@
+{
+  "name": "Mesa de Ayuda TI - Help Desk & Salidas Técnicas",
+  "description": "Sistema integral de Mesa de Ayuda de TI, gestión de tickets, detección de salidas técnicas con IA, analítica operativa y base de conocimiento.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
